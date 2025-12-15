@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="shortcut icon" href="./assets/finl-logo.png" type="image/x-icon">
     <link
-        href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Poppins:wght@400;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@400;500;700&family=Poppins:wght@400;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="./style.css">
     <link rel="stylesheet" href="./loader.css">
@@ -18,34 +18,41 @@
     <!-- Seo Tags -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
     <!-- SEO Meta Tags -->
     <meta name="author" content="Hamza Memon">
     <meta name="robots" content="index, follow">
-    <meta name="description" content="Hamza Memon – Self-taught Front-End Developer from Pakistan, skilled in HTML, CSS, JavaScript, and responsive design. Learning Node.js, React.js.">
-    <meta name="keywords" content="Hamza, Hamza Memon, Muhammad Hamza, Mr Hamza, Web Developer, Front-End Developer, HTML, CSS, JavaScript, React.js, Portfolio, SEO, Freelance Developer, Pakistan">
+    <meta name="description"
+        content="Hamza Memon – Self-taught Front-End Developer from Pakistan, skilled in HTML, CSS, JavaScript, and responsive design. Learning Node.js, React.js.">
+    <meta name="keywords"
+        content="Hamza, Hamza Memon, Muhammad Hamza, Mr Hamza, Web Developer, Front-End Developer, HTML, CSS, JavaScript, React.js, Portfolio, SEO, Freelance Developer, Pakistan">
     <meta name="theme-color" content="#000000">
     <link rel="canonical" href="https://hamzamemon.online">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:title" content="Hamza Memon | Front-End Developer">
-    <meta property="og:description" content="Experienced Front-End Developer skilled in HTML, CSS, JavaScript, and React.js. Check out my portfolio!">
+    <meta property="og:description"
+        content="Experienced Front-End Developer skilled in HTML, CSS, JavaScript, and React.js. Check out my portfolio!">
     <meta property="og:image" content="https://hamzamemon.online/assets/hamza-memon-profile-picture-wto-bg.png">
     <meta property="og:url" content="https://hamzamemon.online">
     <meta property="og:type" content="website">
-    
+
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Hamza Memon - Front-End Developer">
-    <meta name="twitter:description" content="I specialize in modern web development using HTML, CSS, JavaScript, and React.js. Explore my portfolio now!">
+    <meta name="twitter:description"
+        content="I specialize in modern web development using HTML, CSS, JavaScript, and React.js. Explore my portfolio now!">
     <meta name="twitter:image" content="https://hamzamemon.online/assets/hamza-memon-profile-picture-wto-bg.png">
-    
+
 
 </head>
 
 <body>
+    <canvas id="bg"></canvas>
     <div class="spinnerContainer">
-        <div class="spinner"></div>
+        <h1 class="welcome-text">Hamza <span>Memon</span></h1>
+        <div class="loader-line"></div>
+        <p class="sub-text">Welcome to my Portfolio</p>
     </div>
     <div class="main-body">
 
@@ -60,9 +67,10 @@
                     <i class="bi bi-list" id="menu-icon"></i>
                 </div>
                 <ul class="nav-links">
-                    <li><a href="#">Projects<span></span></a></li>
-                    <li><a href="#">Services<span></span></a></li>
-                    <li><a href="#">Contact<span></span></a></li>
+                    <li><a href="#projects">Projects<span></span></a></li>
+                    <li><a href="#services">Services<span></span></a></li>
+                    <li><a href="#skills">Skills<span></span></a></li>
+                    <li><a href="#contact">Contact<span></span></a></li>
                 </ul>
             </nav>
         </header>
@@ -71,27 +79,30 @@
             <!-- First Hero Section -->
             <section class="hero">
                 <div class="hero-container">
-                    <div class="hero-content">
+                    <div class="hero-content" data-aos="fade-right">
                         <h2>Hello There, This is <br>
                             <span class="hero-name">Hamza Memon</span> <br>
                             A <strong id="heroText">Front-End Developer</strong><br>
                             From Pakistan
                         </h2>
                         <div class="hero-social">
-                            <a href="https://www.linkedin.com/in/hamza-memon-2b4b84341/" class="hero-btn"><i class="bi bi-linkedin"></i> Let's Connect</a>
-                            <a href="https://github.com/HamzaMemon007" class="social-icon"><i class="bi bi-github"></i></a>
-                            <a href="https://www.instagram.com/l_._hamza_._l/" class="social-icon"><i class="bi bi-instagram"></i></a>
+                            <a href="https://www.linkedin.com/in/hamza-memon-2b4b84341/" class="hero-btn"><i
+                                    class="bi bi-linkedin"></i> Let's Connect</a>
+                            <a href="https://github.com/HamzaMemon007" class="social-icon"><i
+                                    class="bi bi-github"></i></a>
+                            <a href="https://www.instagram.com/l_._hamza_._l/" class="social-icon"><i
+                                    class="bi bi-instagram"></i></a>
                         </div>
                     </div>
-                    <div class="hero-image">
+                    <div class="hero-image" data-aos="fade-left">
                         <img src="./assets/hamza-memon-profile-picture-wto-bg.png" draggable="false" alt="Hamza Memon">
                     </div>
                 </div>
             </section>
 
             <!-- Second Section About ME -->
-            <section class="about-me">
-                <div class="about-container">
+            <section class="about-me" id="about">
+                <div class="about-container" data-aos="fade-up">
                     <h1>About Me</h1>
                     <p>Hey! I’m <span>Hamza Memon</span>, a self-taught <strong>Front-End Developer</strong> from
                         Pakistan. I love building clean and responsive websites using <strong>HTML, CSS, and
@@ -103,78 +114,103 @@
                 </div>
             </section>
 
+            <!-- Services Section -->
+            <section class="services" id="services">
+                <h2 class="section-heading" data-aos="fade-up">My Services</h2>
+                <div class="services-container">
+                    <div class="service-card" data-aos="flip-left" data-aos-delay="100">
+                        <i class="bi bi-code-slash"></i>
+                        <h3>Web Development</h3>
+                        <p>Detailed, responsive, and SEO-friendly websites built with clean code.</p>
+                    </div>
+                    <div class="service-card" data-aos="flip-left" data-aos-delay="200">
+                        <i class="bi bi-palette"></i>
+                        <h3>UI/UX Design</h3>
+                        <p>Modern, user-centric interfaces that provide exceptional user experiences.</p>
+                    </div>
+                    <div class="service-card" data-aos="flip-left" data-aos-delay="300">
+                        <i class="bi bi-speedometer2"></i>
+                        <h3>Performance</h3>
+                        <p>Optimizing load times and interactivity for smooth browsing.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skills Section -->
+            <section class="skills" id="skills">
+                <h2 class="section-heading" data-aos="fade-up">My Skills</h2>
+                <div class="skills-container">
+                    <div class="skill-item" data-aos="zoom-in" data-aos-delay="100">
+                        <i class="bi bi-filetype-html"></i>
+                        <span>HTML5</span>
+                    </div>
+                    <div class="skill-item" data-aos="zoom-in" data-aos-delay="200">
+                        <i class="bi bi-filetype-css"></i>
+                        <span>CSS3</span>
+                    </div>
+                    <div class="skill-item" data-aos="zoom-in" data-aos-delay="300">
+                        <i class="bi bi-filetype-js"></i>
+                        <span>JavaScript</span>
+                    </div>
+                    <div class="skill-item" data-aos="zoom-in" data-aos-delay="400">
+                        <i class="bi bi-bootstrap"></i>
+                        <span>Bootstrap</span>
+                    </div>
+                    <div class="skill-item" data-aos="zoom-in" data-aos-delay="500">
+                        <i class="bi bi-wind"></i>
+                        <span>Tailwind</span>
+                    </div>
+                    <div class="skill-item" data-aos="zoom-in" data-aos-delay="600">
+                        <i class="bi bi-git"></i>
+                        <span>Git/GitHub</span>
+                    </div>
+                    <div class="skill-item" data-aos="zoom-in" data-aos-delay="700">
+                        <i class="bi bi-code-square"></i>
+                        <span>React.js</span>
+                    </div>
+                    <div class="skill-item" data-aos="zoom-in" data-aos-delay="800">
+                        <i class="bi bi-server"></i>
+                        <span>Node.js</span>
+                    </div>
+                </div>
+            </section>
+
 
             <!-- Section 2 Main Portfolio Projects  -->
 
-            <div class="projects-section">
-                <h2 class="projects-heading">Projects</h2>
+            <div class="projects-section" id="projects">
+                <h2 class="projects-heading" data-aos="fade-up">Projects</h2>
                 <div class="projects-container">
-                    <!-- Project 1 -->
-                    <div class="project-card">
-                        <img src="" alt="E-Commerce Store">
-                        <h3>E-Commerce Store</h3>
-                        <a href="https://hamzamemon007.github.io/E-Commerce-Website/" target="_blank">
-                            <button class="project-btn">Visit</button>
-                        </a>
-                    </div>
-                    <!-- Project 2 -->
-                    <div class="project-card">
-                        <img src="" alt="Recipe Website">
-                        <h3>Recipe Website</h3>
-                        <button class="project-btn" onclick="alert('Welcome to my website')">Visit</button>
-                    </div>
-                    <!-- Project 3 -->
-                    <div class="project-card">
-                        <img src="" alt="My Portfolio">
-                        <h3>My Portfolio</h3>
-                        <button class="project-btn" onclick="alert('Welcome to my website')">Visit</button>
-                    </div>
-                    <!-- Project 4 -->
-                    <div class="project-card">
-                        <img src="" alt="Landing Page">
-                        <h3>Landing Page</h3>
-                        <button class="project-btn">Visit</button>
-                    </div>
-                    <!-- Project 5 -->
-                    <div class="project-card">
-                        <img src="" alt="Dashboard UI">
-                        <h3>Dashboard UI</h3>
-                        <button class="project-btn">Visit</button>
-                    </div>
-                    <!-- GitHub Themed Card -->
-                    <div class="project-card github-card">
-                        <i class="bi bi-github github-icon"></i>
-                        <h3>See More Projects</h3>
-                        <p>Check out my GitHub for more cool projects!</p>
-                        <a href="https://github.com/hamzamemon007" target="_blank">
-                            <button class="github-btn">Visit GitHub</button>
-                        </a>
-                    </div>
+                    <!-- Projects will be injected here by script.js -->
                 </div>
             </div>
 
-            <section id="contact">
-                <div class="contact-container">
-                    <h2>Happy to Connect With You!</h2>
-                    <p>Feel free to reach out to me for collaboration, questions, or just a friendly chat.</p>
-                    <div class="email-section">
-                        <p>Click the button to copy my email:</p>
-                        <div class="email-container">
-                            <span class="email" id="email">me@hamzamemon.online</span>
-                            <button class="copy-btn" id="copyBtn" onclick="copyEmail()">Copy Email</button>
+            <section id="contact" class="contact-section">
+                <div class="contact-container" data-aos="zoom-in">
+                    <h2 class="section-heading">Get In Touch</h2>
+                    <div class="contact-content">
+                        <form class="contact-form" action="mailto:me@hamzamemon.online" method="post"
+                            enctype="text/plain">
+                            <input type="text" name="name" placeholder="Your Name" required class="form-input">
+                            <input type="email" name="email" placeholder="Your Email" required class="form-input">
+                            <textarea name="message" rows="5" placeholder="Your Message" required
+                                class="form-input"></textarea>
+                            <button type="submit" class="contact-btn">Send Message</button>
+                        </form>
+                        <div class="contact-info">
+                            <div class="info-item">
+                                <i class="bi bi-envelope-fill"></i>
+                                <p>me@hamzamemon.online</p>
+                            </div>
+                            <div class="socials">
+                                <a href="https://www.linkedin.com/in/hamza-memon-2b4b84341/" target="_blank"
+                                    class="social-btn linkedin"><i class="bi bi-linkedin"></i></a>
+                                <a href="https://github.com/hamzamemon007" target="_blank" class="social-btn github"><i
+                                        class="bi bi-github"></i></a>
+                                <a href="https://www.instagram.com/l_._hamza_._l/" target="_blank"
+                                    class="social-btn instagram"><i class="bi bi-instagram"></i></a>
+                            </div>
                         </div>
-                    </div>
-
-                    <div class="socials">
-                        <a href="https://www.linkedin.com/in/hamza-memon-2b4b84341/" target="_blank" class="social-btn linkedin">
-                            <i class="bi bi-linkedin"></i> LinkedIn
-                        </a>
-                        <a href="https://github.com/hamzamemon007" target="_blank" class="social-btn github">
-                            <i class="bi bi-github"></i> GitHub
-                        </a>
-                        <a href="https://www.instagram.com/l_._hamza_._l/" target="_blank" class="social-btn instagram">
-                            <i class="bi bi-instagram"></i> Instagram
-                        </a>
                     </div>
                 </div>
             </section>
@@ -190,9 +226,42 @@
 
     </div>
 
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Vanilla Tilt CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+
     <script src="./loader.js"></script>
     <script src="./typing.js"></script>
+
+    <!-- Main Background Script -->
+    <script src="./background.js"></script>
+    <script src="./projects-data.js"></script>
     <script src="script.js"></script>
+
+    <script>
+        // Initialize Vanilla Tilt on Project Cards using the global VanillaTilt object
+        VanillaTilt.init(document.querySelectorAll(".project-card"), {
+            max: 15,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.2,
+        });
+
+        // Initialize AOS
+        // Note: AOS script is added below
+    </script>
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+    </script>
 
     <script type="application/ld+json">
         {
@@ -225,7 +294,7 @@
           }
         }
         </script>
-        
+
 </body>
 
 </html>
