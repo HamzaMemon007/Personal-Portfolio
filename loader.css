@@ -19,9 +19,6 @@
    color: #fff;
    font-size: 3rem;
    text-align: center;
-   opacity: 0;
-   transform: translateY(20px);
-   animation: fadeReveal 2.5s ease-in-out forwards;
 }
 
 .welcome-text span {
@@ -34,18 +31,29 @@
    color: #aaa;
    font-size: 1rem;
    margin-top: 10px;
-   letter-spacing: 3px;
+   letter-spacing: 2px;
    text-transform: uppercase;
-   opacity: 0;
-   animation: fadeReveal 2.5s ease-in-out 1s forwards;
+   min-height: 1.5em;
+   /* Ensure height prevents partial jump */
 }
 
 .loader-line {
-   width: 0;
-   height: 2px;
-   background-color: #C1BF35;
-   margin-top: 20px;
-   animation: lineExpand 2s ease-in-out 0.5s forwards;
+   width: 65%;
+   height: 1.5px;
+   background: linear-gradient(to right, transparent, var(--primary-color), transparent);
+   margin: 10px auto;
+   animation: lineLoading 2s infinite ease-in-out;
+}
+
+/* Typing Cursor */
+.cursor {
+   display: inline-block;
+   width: 2px;
+   height: 1em;
+   background-color: var(--primary-color);
+   margin-left: 2px;
+   animation: blink 0.8s infinite;
+   vertical-align: middle;
 }
 
 @keyframes fadeReveal {
@@ -62,15 +70,7 @@
    }
 }
 
-@keyframes lineExpand {
-   0% {
-      width: 0;
-   }
 
-   100% {
-      width: 200px;
-   }
-}
 
 .spinnerContainer.fade-out {
    opacity: 0;
