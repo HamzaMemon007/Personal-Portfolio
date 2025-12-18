@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me | Hamza Memon</title>
+    <meta name="description" content="Get in touch with Hamza Memon for your next web development project.">
+
+    <link rel="stylesheet" href="./nav.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="shortcut icon" href="./assets/finl-logo.png" type="image/x-icon">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@400;500;700&family=Poppins:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./contact.css">
+    <link rel="stylesheet" href="./loader.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body>
+    <canvas id="bg"></canvas>
+    <div class="main-body">
+
+        <header>
+            <div class="brand">
+                <img src="./assets/finl-logo.png" alt="Logo">
+                <span>Hamza Memon</span>
+            </div>
+
+            <nav>
+                <div class="menu-toggle">
+                    <i class="bi bi-list" id="menu-icon"></i>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home<span></span></a></li>
+                    <li><a href="index.html#projects">Projects<span></span></a></li>
+                    <li><a href="index.html#services">Services<span></span></a></li>
+                    <li><a href="#" class="active">Contact<span></span></a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main style="position: relative; z-index: 100;">
+            <section class="contact-hero"
+                style="padding: 180px 20px 80px; background: rgba(193,191,53,0.15); position: relative; z-index: 100;">
+                <div class="contact-hero-content" data-aos="fade-up">
+                    <h1 style="color: #fff !important; font-family: 'Playfair Display', serif;">Let's Start a
+                        Conversation</h1>
+                    <p style="color: #ccc !important;">Have a project in mind or just want to say hi? I'd love to hear
+                        from you.</p>
+                </div>
+            </section>
+
+            <section class="contact-page-section" style="padding: 4rem 2rem; position: relative; z-index: 100;">
+                <div class="contact-grid" style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem;">
+                    <!-- Contact Info Card -->
+                    <div class="contact-info-card" data-aos="fade-right"
+                        style="background: rgba(255,255,255,0.08); padding: 2.5rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2);">
+                        <h3 style="color: #c1bf35 !important;">Contact Information</h3>
+                        <p style="color: #aaa !important;">Fill out the form or reach out directly.</p>
+
+                        <div class="info-items">
+                            <div class="info-item">
+                                <div class="icon-box"><i class="bi bi-envelope-fill"></i></div>
+                                <div>
+                                    <h5>Email</h5>
+                                    <a href="mailto:me@hamzamemon.online">me@hamzamemon.online</a>
+                                    <br>
+                                    <a href="mailto:hd656556@gmail.com">hd656556@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="icon-box"><i class="bi bi-geo-alt-fill"></i></div>
+                                <div>
+                                    <h5>Location</h5>
+                                    <p>Karachi, Pakistan</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="icon-box"><i class="bi bi-share-fill"></i></div>
+                                <div>
+                                    <h5>Follow Me</h5>
+                                    <div class="social-links-row">
+                                        <a href="https://www.linkedin.com/in/hamza-memon-2b4b84341/"><i
+                                                class="bi bi-linkedin"></i></a>
+                                        <a href="https://github.com/HamzaMemon007"><i class="bi bi-github"></i></a>
+                                        <a href="https://www.instagram.com/l_._hamza_._l/"><i
+                                                class="bi bi-instagram"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="contact-form-wrapper" data-aos="fade-left" style="position: relative; z-index: 100;">
+                        <form class="premium-form"
+                            style="background: #0a0a0a; padding: 3rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1);">
+
+                            <div class="form-group">
+                                <input type="text" id="name" required placeholder=" ">
+                                <label for="name">Your Name</label>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="email" required placeholder=" ">
+                                <label for="email">Your Email</label>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="subject" required placeholder=" ">
+                                <label for="subject">Subject</label>
+                            </div>
+                            <div class="form-group">
+                                <textarea id="message" rows="5" required placeholder=" "></textarea>
+                                <label for="message">Message</label>
+                            </div>
+                            <button type="submit" class="send-btn">
+                                <span>Send Message</span>
+                                <i class="bi bi-send"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            <div class="footer-wrapper">
+                <div class="footer-top refined-footer">
+                    <div class="footer-col brand-col">
+                        <div class="footer-brand">
+                            <img src="./assets/finl-logo.png" alt="Logo">
+                            <span>Hamza Memon</span>
+                        </div>
+                        <p class="brand-desc">
+                            A dedicated MERN Stack Developer crafting immersive, responsive, and high-performance web
+                            experiences.
+                        </p>
+                    </div>
+                    <div class="footer-col links-col">
+                        <h4>Explore</h4>
+                        <ul>
+                            <li><a href="index.html#projects">My Projects</a></li>
+                            <li><a href="index.html#services">Services</a></li>
+                            <li><a href="index.html#about">About Me</a></li>
+                            <li><a href="./assets/resume.pdf" download>Resume</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col contact-col">
+                        <h4>Inquiries</h4>
+                        <div class="contact-item">
+                            <i class="bi bi-geo-alt-fill"></i>
+                            <span>Karachi, Pakistan</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="bi bi-envelope-fill"></i>
+                            <a href="mailto:me@hamzamemon.online">me@hamzamemon.online</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="bi bi-envelope"></i>
+                            <a href="mailto:hd656556@gmail.com">hd656556@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-divider"></div>
+                <div class="footer-bottom">
+                    <p>&copy; <span id="currentYear"></span> Hamza Memon. All Rights Reserved.</p>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="./background.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true, offset: 100 });
+        document.getElementById("currentYear").textContent = new Date().getFullYear();
+        document.getElementById("menu-icon").addEventListener("click", function () {
+            document.querySelector(".nav-links").classList.toggle("active");
+        });
+    </script>
+</body>
+
+</html>
