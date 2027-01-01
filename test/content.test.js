@@ -23,3 +23,17 @@ test('disallows malicious links and invalid project records',()=>{
  assert.throws(()=>validateContent({...normalizeContent(null),projects:[{...defaultContent.projects[0],demo:'javascript:alert(1)'}]}))
  assert.throws(()=>validateContent({...normalizeContent(null),projects:[defaultContent.projects[0],defaultContent.projects[0]]}))
 })
+test('catalogue migration upgrades legacy demo addresses without replacing custom edits',async()=>{
+ const {legacyProjects}=await import('../src/legacy-projects.js')
+ const original=legacyProjects.map(p=>({...p}))
+ original[1].description='My custom editorial description'
+ const next=normalizeContent({name:'Custom name',projects:original})
+ assert.equal(next.name,'Custom name')
+ assert.equal(next.projects[1].description,'My custom editorial description')
+ assert.equal(next.projects[1].demo,'https://bistro-bliss-hm007.web.app')
+ assert.equal(next.projects[1].image,'art/bistro.webp')
+ assert.equal(next.projects[1].featured,true)
+ assert.equal(next.projects.length,6)
+ const edited=normalizeContent({...next,projects:next.projects.map(p=>p.id==='bistro'?{...p,image:''}:p)})
+ assert.equal(edited.projects[1].image,'')
+})
