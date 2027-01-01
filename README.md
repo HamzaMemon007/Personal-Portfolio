@@ -1,4 +1,9 @@
 # Hamza Memon — Portfolio v2
+
+## Live project
+
+[Open Hamza Memon Portfolio](https://my-portfolio-5ec25.web.app)
+
 Original cinematic game & software developer portfolio. React, Vite, Tailwind and Swiper. Public local catalogue works without Firebase. No paid services required.
 
 ## Run
