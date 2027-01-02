@@ -54,3 +54,7 @@ test('developer terminal commands are pure and do not execute arbitrary code',as
  assert.match(terminalResponse('help',c),/skills/)
  assert.match(terminalResponse('rm -rf /',c),/Unknown command/)
 })
+test('public REST content decoder preserves nested fields and scalar values',async()=>{
+ const {decodeFirestore}=await import('../src/public-content.js')
+ assert.deepEqual(decodeFirestore({mapValue:{fields:{name:{stringValue:'Hamza Memon'},featured:{booleanValue:false},projects:{arrayValue:{values:[{mapValue:{fields:{id:{stringValue:'mafia'},num:{integerValue:'3'}}}}]}},empty:{nullValue:null}}}}),{name:'Hamza Memon',featured:false,projects:[{id:'mafia',num:3}],empty:null})
+})
