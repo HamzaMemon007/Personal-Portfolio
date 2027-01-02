@@ -11,6 +11,35 @@ service cloud.firestore {
    allow list, delete: if false;
    allow create, update: if admin() && request.resource.data.keys().hasOnly(['content','updatedAt']) && request.resource.data.content is map && request.resource.data.content.name is string && request.resource.data.content.headline is string && request.resource.data.content.bio is string && request.resource.data.content.projects is list && request.resource.data.content.projects.size() <= 50 && request.resource.data.updatedAt == request.time;
   }
+  function google() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'google.com' && request.auth.token.email_verified == true; }
+  match /inquiries/{id} {
+   allow read: if admin();
+   allow create: if google() && request.resource.data.keys().hasOnly(['uid','email','name','subject','message','status','createdAt']) &&
+    request.resource.data.uid == request.auth.uid && request.resource.data.email == request.auth.token.email &&
+    request.resource.data.name is string && request.resource.data.name.size() <= 120 &&
+    request.resource.data.subject is string && request.resource.data.subject.size() >= 3 && request.resource.data.subject.size() <= 100 &&
+    request.resource.data.message is string && request.resource.data.message.size() >= 10 && request.resource.data.message.size() <= 2000 &&
+    request.resource.data.status == 'new' && request.resource.data.createdAt == request.time &&
+    getAfter(/databases/$(database)/documents/inquiryThrottle/$(request.auth.uid)).data.lastId == id &&
+    getAfter(/databases/$(database)/documents/inquiryThrottle/$(request.auth.uid)).data.updatedAt == request.time;
+   allow update: if admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']) && request.resource.data.status in ['new','read','archived'];
+  }
+  match /inquiryThrottle/{uid} {
+   function valid() { return google() && request.auth.uid == uid &&
+    request.resource.data.keys().hasOnly(['lastId','updatedAt']) && request.resource.data.lastId is string &&
+    request.resource.data.updatedAt == request.time &&
+    getAfter(/databases/$(database)/documents/inquiries/$(request.resource.data.lastId)).data.uid == uid &&
+    getAfter(/databases/$(database)/documents/inquiries/$(request.resource.data.lastId)).data.createdAt == request.time; }
+   allow create: if valid();
+   allow update: if valid() && request.time > resource.data.updatedAt + duration.value(10,'m');
+  }
+  match /analyticsVisits/{uid} {
+   function owner() { return request.auth != null && request.auth.uid == uid && request.auth.token.firebase.sign_in_provider == 'anonymous'; }
+   allow get: if admin() || owner();
+   allow list: if admin();
+   allow create: if owner() && request.resource.data.keys().hasOnly(['firstVisit','lastVisit','visits']) && request.resource.data.firstVisit == request.time && request.resource.data.lastVisit == request.time && request.resource.data.visits == 1;
+   allow update: if owner() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastVisit','visits']) && request.resource.data.lastVisit == request.time && request.resource.data.visits == resource.data.visits + 1 && request.time > resource.data.lastVisit + duration.value(20,'h');
+  }
   match /{document=**} { allow read, write: if false; }
  }
 }

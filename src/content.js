@@ -1,9 +1,12 @@
 import {defaultContent,skillGroups} from './data.js'
 import {legacyProjects} from './legacy-projects.js'
+import {caseStudies,careerTimeline} from './experience.js'
 
 export const contentDefaults = {
   ...defaultContent,
   catalogueVersion:3,
+  cvUrl:'/Hamza-Memon-CV.pdf',
+  timeline:careerTimeline,
   tagline:'Building games. Engineering experiences.',
   location:'Karachi, Pakistan',
   github:'https://github.com/HamzaMemon007',
@@ -26,12 +29,13 @@ export function normalizeContent(saved){
     }
     return updated
   }):contentDefaults.projects
-  return {...contentDefaults,...c,catalogueVersion:3,projects,skills:Array.isArray(c.skills)?c.skills:contentDefaults.skills}
+  return {...contentDefaults,...c,catalogueVersion:3,projects:projects.map(p=>({...p,caseStudy:p.caseStudy===undefined?caseStudies[p.id]||{problem:'',features:[],approach:'',outcome:''}:p.caseStudy})),timeline:Array.isArray(c.timeline)?c.timeline:careerTimeline,skills:Array.isArray(c.skills)?c.skills:contentDefaults.skills}
 }
 export function safeLink(value){
   if(typeof value!=='string'||!value.trim())return ''
   try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}
 }
+export function safeCv(value){return value==='/Hamza-Memon-CV.pdf'?value:safeLink(value)}
 export function safeImage(value){
   if(typeof value!=='string')return ''
   return /^(\/?art\/[\w.-]+)$/.test(value)?'/'+value.replace(/^\//,''):safeLink(value)
@@ -48,6 +52,9 @@ export function validateContent(c){
     if(!p.title?.trim()||!p.type?.trim()||!p.description?.trim()||!categories.includes(p.category)||!Array.isArray(p.tags))throw Error('Complete title, category, type and description for every project.')
     if(p.demo&&!safeLink(p.demo)||p.source&&!safeLink(p.source)||p.image&&!safeImage(p.image)||p.preview&&!safeImage(p.preview))throw Error('Check project links and artwork URLs for '+p.title+'.')
   }
+  if(c.cvUrl&&!safeCv(c.cvUrl))throw Error('Use the bundled CV path or a valid HTTPS link.')
+  if(!Array.isArray(c.timeline)||c.timeline.length>30||c.timeline.some(t=>!t.period?.trim()||!t.title?.trim()||!t.description?.trim()))throw Error('Complete each career timeline entry.')
+  if(c.projects.some(p=>p.caseStudy&&(!Array.isArray(p.caseStudy.features)||p.caseStudy.features.some(f=>typeof f!=='string'))))throw Error('Project case study features must be a list of text.')
   if(c.skills.some(g=>!g.name?.trim()||!Array.isArray(g.skills)||!g.skills.length))throw Error('Each skill group requires a name and at least one skill.')
   return c
 }

@@ -1,4 +1,4 @@
-# Hamza Memon — Portfolio v2
+# Hamza Memon — Portfolio v5
 
 ## Live project
 
@@ -15,7 +15,7 @@ npm run dev
 npm run build
 
 ## Free Firebase setup (dedicated project only)
-Create a new Firebase project named My Portfolio on Spark, with a globally unique project ID. Do not use any Mafia project. Register a Web app, enable Firestore in production mode and enable Google sign-in in Authentication. Copy .env.example to .env.local and add ONLY the new web app configuration. For authorized admin access sign in once, then manually create an admins/{uid} document in the NEW Firestore console with a boolean marker (e.g. owner: true). No client can create admin membership. The footer lock opens the admin editor. Start with current catalogue and publish changes. Visitor contact uses email, no database spam surface.
+Create a new Firebase project named My Portfolio on Spark, with a globally unique project ID. Do not use any Mafia project. Register a Web app, enable Firestore in production mode and enable Google sign-in in Authentication. Copy .env.example to .env.local and add ONLY the new web app configuration. For authorized admin access sign in once, then manually create an admins/{uid} document in the NEW Firestore console with a boolean marker (e.g. owner: true). No client can create admin membership. The footer lock opens the admin editor. Manage case studies, skills, career timeline, CV links, inquiries and visitor counts via /admin. Content edits are published explicitly. Contact inquiries use verified Google sign-in, private Firestore inbox records and a ten-minute per-account rate limit. Optional anonymous analytics requires enabling Anonymous authentication in this dedicated project; analytics are opt-in.
 
 Use Firebase CLI with explicit project ID: npm run build && firebase deploy --only hosting,firestore:rules --project YOUR_NEW_PORTFOLIO_PROJECT_ID.
 Never deploy using the Mafia project ID. Do not enable billing.

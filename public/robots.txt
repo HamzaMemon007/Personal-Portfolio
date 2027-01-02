@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Sitemap: https://my-portfolio-5ec25.web.app/sitemap.xml
