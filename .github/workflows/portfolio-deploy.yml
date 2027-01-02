@@ -36,4 +36,13 @@ jobs:
       - name: Deploy Hosting only
         run: npx --yes firebase-tools@14 deploy --only hosting --project my-portfolio-5ec25 --non-interactive
       - name: Verify production website
-        run: curl --fail --silent --show-error --retry 3 https://my-portfolio-5ec25.web.app/sitemap.xml | grep -q 'who-is-mafia'
+        run: |
+          for attempt in {1..12}; do
+            if curl --fail --silent --show-error --max-time 15 "https://my-portfolio-5ec25.web.app/sitemap.xml?verify=${GITHUB_SHA}-${attempt}" -o /tmp/live-sitemap.xml && grep -q 'who-is-mafia' /tmp/live-sitemap.xml; then
+              echo 'Verified deployed sitemap.'
+              exit 0
+            fi
+            sleep 5
+          done
+          echo 'Deployment completed but the expected sitemap was not yet available.' >&2
+          exit 1
