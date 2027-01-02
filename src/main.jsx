@@ -188,4 +188,4 @@ function App(){
 }
 if(!location.pathname.startsWith('/admin')&&'serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 document.getElementById('root').classList.remove('brand-static');document.querySelectorAll('link[href="/brand.css"]').forEach(el=>el.remove());
-createRoot(document.getElementById('root')).render(/^\/admin\/?$/.test(location.pathname)?<React.Suspense fallback={<p>Loading administration…</p>}><Admin/></React.Suspense>:<App/>)
+createRoot(document.getElementById('root')).render(/^\/admin\/?$/.test(location.pathname)?<React.Suspense fallback={<div className="v6-loading" role="status"><img src="/hm.svg" alt="Hamza Memon" width="76" height="76"/><span>Loading administration…</span><i/></div>}><Admin/></React.Suspense>:<App/>)

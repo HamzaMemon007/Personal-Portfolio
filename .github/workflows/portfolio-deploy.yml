@@ -32,6 +32,8 @@ jobs:
           npx --yes firebase-tools@14 apps:sdkconfig WEB '1:61758688491:web:123cd7798ef0cc849842ae' --project my-portfolio-5ec25 --json > /tmp/portfolio-config.json
           node scripts/configure-firebase.mjs /tmp/portfolio-config.json
       - run: npm run build
+        env:
+          PORTFOLIO_FETCH_LIVE: '1'
       - run: npm run check:build
       - name: Deploy Hosting only
         run: npx --yes firebase-tools@14 deploy --only hosting --project my-portfolio-5ec25 --non-interactive
