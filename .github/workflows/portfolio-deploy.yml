@@ -1,0 +1,39 @@
+name: Portfolio CI and Hosting
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: portfolio-production
+  cancel-in-progress: false
+jobs:
+  build-and-deploy:
+    if: github.repository == 'HamzaMemon007/Personal-Portfolio' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - uses: google-github-actions/auth@v2
+        with:
+          project_id: my-portfolio-5ec25
+          workload_identity_provider: projects/61758688491/locations/global/workloadIdentityPools/portfolio-github/providers/github-main
+          service_account: portfolio-deploy@my-portfolio-5ec25.iam.gserviceaccount.com
+      - name: Get dedicated portfolio web configuration
+        run: |
+          npx --yes firebase-tools@14 apps:sdkconfig WEB '1:61758688491:web:123cd7798ef0cc849842ae' --project my-portfolio-5ec25 --json > /tmp/portfolio-config.json
+          node scripts/configure-firebase.mjs /tmp/portfolio-config.json
+      - run: npm run build
+      - run: npm run check:build
+      - name: Deploy Hosting only
+        run: npx --yes firebase-tools@14 deploy --only hosting --project my-portfolio-5ec25 --non-interactive
+      - name: Verify production website
+        run: curl --fail --silent --show-error --retry 3 https://my-portfolio-5ec25.web.app/sitemap.xml | grep -q 'who-is-mafia'

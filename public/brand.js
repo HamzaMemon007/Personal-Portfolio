@@ -1,0 +1,2 @@
+document.querySelectorAll('[data-suspect]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('puzzle-result').textContent=b.dataset.suspect==='sam'?'Correct. Sam claims to have entered a locked library. You found the inconsistent statement.':'Not quite. Look at the shared clue: which statement mentions the locked library?'}))
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})

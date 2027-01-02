@@ -52,6 +52,7 @@ export function validateContent(c){
     if(!p.title?.trim()||!p.type?.trim()||!p.description?.trim()||!categories.includes(p.category)||!Array.isArray(p.tags))throw Error('Complete title, category, type and description for every project.')
     if(p.demo&&!safeLink(p.demo)||p.source&&!safeLink(p.source)||p.image&&!safeImage(p.image)||p.preview&&!safeImage(p.preview))throw Error('Check project links and artwork URLs for '+p.title+'.')
   }
+  if(c.cvPdf!==undefined&&c.cvPdf!==''&&(typeof c.cvPdf!=='string'||c.cvPdf.length>400000||!/^JVBERi0[A-Za-z0-9+/=]*$/.test(c.cvPdf)))throw Error('Invalid PDF or exceeds 300 KB.')
   if(c.cvUrl&&!safeCv(c.cvUrl))throw Error('Use the bundled CV path or a valid HTTPS link.')
   if(!Array.isArray(c.timeline)||c.timeline.length>30||c.timeline.some(t=>!t.period?.trim()||!t.title?.trim()||!t.description?.trim()))throw Error('Complete each career timeline entry.')
   if(c.projects.some(p=>p.caseStudy&&(!Array.isArray(p.caseStudy.features)||p.caseStudy.features.some(f=>typeof f!=='string'))))throw Error('Project case study features must be a list of text.')

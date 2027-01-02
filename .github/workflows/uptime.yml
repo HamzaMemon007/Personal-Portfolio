@@ -1,0 +1,25 @@
+name: Public project uptime
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check public demos
+        shell: bash
+        run: |
+          failed=0
+          for url in https://my-portfolio-5ec25.web.app/ https://who-is-mafia.web.app/ https://bistro-bliss-hm007.web.app/ https://lyari-zone-hm007.web.app/ https://ledger-studio-hm007.web.app/ https://dev-notes-hm007.web.app/ https://gemini-lab-hm007.web.app/; do
+            if curl --fail --silent --show-error --location --max-time 20 --retry 1 --output /dev/null "$url"; then
+              echo "| $url | reachable |" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "| $url | failed |" >> "$GITHUB_STEP_SUMMARY"
+              failed=1
+            fi
+          done
+          exit "$failed"

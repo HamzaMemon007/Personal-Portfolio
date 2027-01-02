@@ -9,7 +9,11 @@ service cloud.firestore {
   match /portfolio/public {
    allow get: if true;
    allow list, delete: if false;
-   allow create, update: if admin() && request.resource.data.keys().hasOnly(['content','updatedAt']) && request.resource.data.content is map && request.resource.data.content.name is string && request.resource.data.content.headline is string && request.resource.data.content.bio is string && request.resource.data.content.projects is list && request.resource.data.content.projects.size() <= 50 && request.resource.data.updatedAt == request.time;
+   allow create, update: if admin() && request.resource.data.keys().hasOnly(['content','updatedAt']) && request.resource.data.content is map && request.resource.data.content.name is string && request.resource.data.content.headline is string && request.resource.data.content.bio is string && request.resource.data.content.projects is list && request.resource.data.content.projects.size() <= 50 && (!('cvPdf' in request.resource.data.content) || (request.resource.data.content.cvPdf is string && request.resource.data.content.cvPdf.size() <= 400000)) && request.resource.data.updatedAt == request.time;
+  }
+  match /portfolioRevisions/{id} {
+   allow read: if admin();
+   allow create: if admin() && request.resource.data.keys().hasOnly(['content','createdAt','uid']) && request.resource.data.content is map && request.resource.data.content.projects is list && request.resource.data.content.projects.size() <= 50 && request.resource.data.uid == request.auth.uid && request.resource.data.createdAt == request.time && getAfter(/databases/$(database)/documents/portfolio/public).data.content == request.resource.data.content && getAfter(/databases/$(database)/documents/portfolio/public).data.updatedAt == request.time;
   }
   function google() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'google.com' && request.auth.token.email_verified == true; }
   match /inquiries/{id} {

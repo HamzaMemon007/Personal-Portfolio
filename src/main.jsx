@@ -7,10 +7,14 @@ import 'swiper/css'
 import './style.css'
 import './premium.css'
 import {normalizeContent,safeLink,safeImage} from './content.js'
-import {CVLink,CaseStudy,Journey,GitHubActivity,DeveloperTerminal,ContactForm,AnalyticsConsent} from './Advanced.jsx'
+import {CVLink,CaseStudy,Journey,GitHubActivity,DeveloperTerminal} from './Advanced.jsx'
+const ContactForm=React.lazy(()=>import('./Engagement.jsx').then(m=>({default:m.ContactForm})))
+const AnalyticsConsent=React.lazy(()=>import('./Engagement.jsx').then(m=>({default:m.AnalyticsConsent})))
 import './advanced.css'
 const Admin=React.lazy(()=>import('./Admin.jsx'))
-import {loadContent} from './firebase.js'
+import {projectPath} from './brand.js'
+import {SearchPalette,Services,Journal,TechnologyStrip,InstallButton,NearView} from './BrandExtras.jsx'
+import './v6.css'
 
 const navLinks=[['Home','home'],['Featured','games'],['Projects','development'],['About','about'],['Journey','journey']]
 const skillIcons=[Monitor,Database,Gamepad2,Terminal]
@@ -51,7 +55,7 @@ function ProjectCard({project,onDetails}) {
     <div className="v4-card-body"><div className="v4-card-meta"><span>{project.type}</span><Status project={project}/></div><h3>{project.title}</h3><p>{project.description}</p><TagList tags={project.tags}/>
       <div className="v4-card-actions">
         {safeLink(project.demo)&&<a href={safeLink(project.demo)} {...external} className="v4-card-demo" aria-label={'Open '+project.title+' live demo'}>{project.category==='Games'?<Play size={15}/>:<ExternalLink size={15}/>} {project.category==='Games'?'Play game':'Live demo'} <ArrowUpRight size={14}/></a>}
-        <button className="v4-card-details" onClick={()=>onDetails(project)}>Details <ArrowRight size={15}/></button>
+        <button className="v4-card-details" onClick={()=>onDetails(project)}>Details <ArrowRight size={15}/></button>{projectPath(project)&&<a className="v6-case-link" href={projectPath(project)}>Case study <ArrowUpRight size={14}/></a>}
         {safeLink(project.source)&&<a href={safeLink(project.source)} {...external} className="v4-source" aria-label={project.category==='Games'?'Download '+project.title:'View '+project.title+' repository'} title={project.category==='Games'?'Download':'Source code'}><Github size={18}/></a>}
       </div>
     </div>
@@ -82,14 +86,14 @@ function ProjectDialog({project,onClose}) {
     <div className="v4-dialog-top"><span>{project.category} / {project.title}</span><button ref={close} className="v4-icon" onClick={onClose} aria-label="Close project"><X size={22}/></button></div>
     <div className="v4-dialog-art"><Art project={project} preview={showPreview} eager/></div>
     {hasBoth&&<div className="v4-preview-toggle"><button className={showPreview?'active':''} aria-pressed={showPreview} onClick={()=>setShowPreview(true)}>Live screenshot</button><button className={!showPreview?'active':''} aria-pressed={!showPreview} onClick={()=>setShowPreview(false)}>Cover artwork</button></div>}
-    <div className="v4-dialog-body"><div className="v4-card-meta"><span>{project.type}</span><Status project={project}/></div><h2>{project.title}</h2><p>{project.detail||project.description}</p><CaseStudy project={project}/><TagList tags={project.tags}/><div className="v4-actions"><Action href={project.demo}>{project.category==='Games'?'Play online':'Visit project'}</Action><Action href={project.source} secondary icon={Github}>{project.id==='mafia'?'Android download':'Source repository'}</Action></div></div>
+    <div className="v4-dialog-body"><div className="v4-card-meta"><span>{project.type}</span><Status project={project}/></div><h2>{project.title}</h2><p>{project.detail||project.description}</p><CaseStudy project={project}/>{projectPath(project)&&<a className="v4-action v4-secondary" href={projectPath(project)}>Full case study <ArrowUpRight size={17}/></a>}<TagList tags={project.tags}/><div className="v4-actions"><Action href={project.demo}>{project.category==='Games'?'Play online':'Visit project'}</Action><Action href={project.source} secondary icon={Github}>{project.id==='mafia'?'Android download':'Source repository'}</Action></div></div>
   </section></div>
 }
-function Header({content,theme,onTheme,active,menu,setMenu}) {
+function Header({content,theme,onTheme,active,menu,setMenu,onSearch}) {
   return <header className="v4-header"><div className="v4-shell v4-header-inner">
     <Logo name={content.name}/>
     <nav className={'v4-nav '+(menu?'open':'')} aria-label="Main navigation">{navLinks.map(([label,id])=><a href={'#'+id} key={id} onClick={()=>setMenu(false)} aria-current={active===id?'location':undefined}>{label}</a>)}<a className="v4-mobile-contact" href="#contact" onClick={()=>setMenu(false)}>Contact</a></nav>
-    <div className="v4-header-actions"><button type="button" className="v4-theme" aria-label={theme==='dark'?'Switch to day theme':'Switch to night theme'} onClick={onTheme}>{theme==='dark'?<Sun size={19}/>:<Moon size={19}/>}<span>{theme==='dark'?'Day':'Night'}</span></button><a href="#contact" className="v4-header-contact">Get in touch <ArrowUpRight size={15}/></a><button className="v4-icon v4-menu" aria-label={menu?'Close menu':'Open menu'} aria-expanded={menu} onClick={()=>setMenu(v=>!v)}>{menu?<X/>:<Menu/>}</button></div>
+    <div className="v4-header-actions"><a href="/ur/" className="v6-lang" lang="ur" aria-label="Urdu portfolio">اردو</a><button className="v4-icon v6-search-trigger" aria-label="Search portfolio" onClick={onSearch}><Search size={18}/><kbd>Ctrl K</kbd></button><button type="button" className="v4-theme" aria-label={theme==='dark'?'Switch to day theme':'Switch to night theme'} onClick={onTheme}>{theme==='dark'?<Sun size={19}/>:<Moon size={19}/>}<span>{theme==='dark'?'Day':'Night'}</span></button><a href="#contact" className="v4-header-contact">Get in touch <ArrowUpRight size={15}/></a><button className="v4-icon v4-menu" aria-label={menu?'Close menu':'Open menu'} aria-expanded={menu} onClick={()=>setMenu(v=>!v)}>{menu?<X/>:<Menu/>}</button></div>
   </div></header>
 }
 function Hero({content,flagship,liveCount,onDetails}) {
@@ -99,7 +103,7 @@ function Hero({content,flagship,liveCount,onDetails}) {
     <div className="v4-hero-grid">
       <div className="v4-hero-copy">
         <p className="v4-kicker"><span className="v4-signal"/>{content.headline}</p>
-        <h1>{first}<span>{last.join(' ')}<b>.</b></span></h1>
+        <h1>{first} <span>{last.join(' ')}<b>.</b></span></h1>
         <p className="v4-tagline">{content.tagline}</p>
         <div className="v4-actions"><Action href="#games" icon={ArrowDown}>Explore my work</Action><Action href="#contact" secondary>Contact me</Action><CVLink content={content}/></div>
         <div className="v4-hero-links"><span><MapPin size={16}/>{content.location}</span>{safeLink(content.github)&&<a href={safeLink(content.github)} {...external}><Github size={17}/>GitHub <ArrowUpRight size={12}/></a>}{safeLink(content.linkedin)&&<a href={safeLink(content.linkedin)} {...external}><Linkedin size={17}/>LinkedIn <ArrowUpRight size={12}/></a>}</div>
@@ -161,24 +165,27 @@ function About({content}) {
 function Contact({content}) {
   const [copied,setCopied]=useState(false)
   async function copy(){try{await navigator.clipboard.writeText(content.email);setCopied(true);setTimeout(()=>setCopied(false),2000)}catch{setCopied(false)}}
-  return <section className="v4-shell v4-section" id="contact"><div className="v4-contact"><div><p className="v4-kicker"><Mail size={17}/> Get in touch</p><h2>{content.contactHeading}</h2><p>{content.contactText}</p><div className="v4-email"><Mail size={16}/><a href={'mailto:'+content.email}>{content.email}</a><button aria-label={copied?'Email copied':'Copy email'} onClick={copy} title={copied?'Copied':'Copy email'}>{copied?<Check size={18}/>:<Copy size={18}/>}</button><span role="status" className="v4-copy-status">{copied?'Copied!':''}</span></div></div><a className="v4-contact-arrow" href={'mailto:'+content.email} aria-label="Email me"><ArrowUpRight size={67}/></a></div><ContactForm/></section>
+  return <section className="v4-shell v4-section" id="contact"><div className="v4-contact"><div><p className="v4-kicker"><Mail size={17}/> Get in touch</p><h2>{content.contactHeading}</h2><p>{content.contactText}</p><div className="v4-email"><Mail size={16}/><a href={'mailto:'+content.email}>{content.email}</a><button aria-label={copied?'Email copied':'Copy email'} onClick={copy} title={copied?'Copied':'Copy email'}>{copied?<Check size={18}/>:<Copy size={18}/>}</button><span role="status" className="v4-copy-status">{copied?'Copied!':''}</span></div></div><a className="v4-contact-arrow" href={'mailto:'+content.email} aria-label="Email me"><ArrowUpRight size={67}/></a></div><NearView fallback={<p>Contact form loading when visible…</p>}><React.Suspense fallback={<p>Loading contact form…</p>}><ContactForm/></React.Suspense></NearView></section>
 }
 function App(){
+  const [searchOpen,setSearchOpen]=useState(false);
   const [theme,setTheme]=useState(()=>localStorage.getItem('hm-theme')==='light'?'light':'dark')
   const [content,setContent]=useState(()=>normalizeContent(null)),[menu,setMenu]=useState(false),[selected,setSelected]=useState(null),[activeSection,setActiveSection]=useState('home'),[showTop,setShowTop]=useState(false)
   const closeDialog=React.useCallback(()=>setSelected(null),[])
   useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem('hm-theme',theme);document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='dark'?'#080b12':'#eff3f8')},[theme])
-  useEffect(()=>{let alive=true;loadContent().then(c=>{if(alive&&c&&Array.isArray(c.projects))setContent(normalizeContent(c))}).catch(()=>{});return()=>{alive=false}},[])
+  useEffect(()=>{let alive=true;const load=()=>import('./firebase.js').then(m=>m.loadContent()).then(c=>{if(alive&&c&&Array.isArray(c.projects))setContent(normalizeContent(c))}).catch(()=>{});const id=window.requestIdleCallback?window.requestIdleCallback(load,{timeout:1800}):setTimeout(load,350);return()=>{alive=false;window.cancelIdleCallback?window.cancelIdleCallback(id):clearTimeout(id)}},[])
   useEffect(()=>{const update=()=>{setShowTop(window.scrollY>750);const sections=[...navLinks.map(([,id])=>id),'contact'];let id='home';for(const key of sections){const e=document.getElementById(key);if(e&&e.getBoundingClientRect().top<160)id=key}setActiveSection(id)};update();window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);return()=>{window.removeEventListener('scroll',update);window.removeEventListener('resize',update)}},[])
   const featured=content.projects.filter(p=>p.featured)
   const flagship=content.projects.find(p=>p.category==='Games'&&p.featured)||content.projects.find(p=>p.category==='Games')
   const liveCount=content.projects.filter(p=>safeLink(p.demo)).length
-  useEffect(()=>{const key=e=>{if(e.key==='Escape')setMenu(false)};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[])
+  useEffect(()=>{const key=e=>{if(e.key==='Escape'){setMenu(false);setSearchOpen(false)}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setSearchOpen(v=>!v)}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[])
   return <><a className="skip-link" href="#main">Skip to content</a><div className="v4-site">
-    <Header content={content} theme={theme} onTheme={()=>setTheme(t=>t==='dark'?'light':'dark')} active={activeSection} menu={menu} setMenu={setMenu}/>
-    <main id="main"><Hero content={content} flagship={flagship} liveCount={liveCount} onDetails={setSelected}/><Featured projects={featured} onDetails={setSelected}/><ProjectLibrary projects={content.projects} onDetails={setSelected}/><About content={content}/><Journey content={content}/><GitHubActivity content={content}/><DeveloperTerminal content={content}/><Contact content={content}/></main>
-    <div className="v4-shell"><AnalyticsConsent/></div><footer className="v4-footer"><div className="v4-shell v4-footer-inner"><Logo name={content.name}/><p>© {new Date().getFullYear()} {content.name}</p><div className="v4-footer-links">{safeLink(content.github)&&<a aria-label="GitHub" href={safeLink(content.github)} {...external}><Github size={20}/></a>}{safeLink(content.linkedin)&&<a aria-label="LinkedIn" href={safeLink(content.linkedin)} {...external}><Linkedin size={20}/></a>}<a aria-label="Email" href={'mailto:'+content.email}><Mail size={20}/></a><a aria-label="Admin access" href="/admin"><Lock size={17}/></a></div></div></footer>
+    <Header content={content} theme={theme} onTheme={()=>setTheme(t=>t==='dark'?'light':'dark')} active={activeSection} menu={menu} setMenu={setMenu} onSearch={()=>setSearchOpen(true)}/>
+    <main id="main"><Hero content={content} flagship={flagship} liveCount={liveCount} onDetails={setSelected}/><TechnologyStrip skills={content.skills}/><Featured projects={featured} onDetails={setSelected}/><ProjectLibrary projects={content.projects} onDetails={setSelected}/><About content={content}/><Journey content={content}/><GitHubActivity content={content}/><DeveloperTerminal content={content}/><Journal/><Services/><Contact content={content}/></main>
+    <div className="v4-shell"><NearView><React.Suspense fallback={null}><AnalyticsConsent/></React.Suspense></NearView></div><footer className="v4-footer"><div className="v4-shell v4-footer-inner"><Logo name={content.name}/><p>© {new Date().getFullYear()} {content.name} · <a href="/journal/">Journal</a> · <a href="/ur/" lang="ur">اردو</a></p><InstallButton/><div className="v4-footer-links">{safeLink(content.github)&&<a aria-label="GitHub" href={safeLink(content.github)} {...external}><Github size={20}/></a>}{safeLink(content.linkedin)&&<a aria-label="LinkedIn" href={safeLink(content.linkedin)} {...external}><Linkedin size={20}/></a>}<a aria-label="Email" href={'mailto:'+content.email}><Mail size={20}/></a><a aria-label="Admin access" href="/admin"><Lock size={17}/></a></div></div></footer>
     {showTop&&<a className="v4-back-top" aria-label="Back to top" href="#home"><ArrowUp size={22}/></a>}
-  </div>{selected&&<ProjectDialog key={selected.id} project={selected} onClose={closeDialog}/>}</>
+  </div><SearchPalette content={content} open={searchOpen} onClose={()=>setSearchOpen(false)} onDetails={setSelected}/>{selected&&<ProjectDialog key={selected.id} project={selected} onClose={closeDialog}/>}</>
 }
+if(!location.pathname.startsWith('/admin')&&'serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+document.getElementById('root').classList.remove('brand-static');document.querySelectorAll('link[href="/brand.css"]').forEach(el=>el.remove());
 createRoot(document.getElementById('root')).render(/^\/admin\/?$/.test(location.pathname)?<React.Suspense fallback={<p>Loading administration…</p>}><Admin/></React.Suspense>:<App/>)
