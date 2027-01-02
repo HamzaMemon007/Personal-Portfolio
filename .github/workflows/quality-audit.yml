@@ -1,0 +1,33 @@
+name: Portfolio quality audit
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Portfolio CI and Hosting"]
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Lighthouse
+        run: npm install --global lighthouse@12
+      - name: Audit mobile and desktop
+        run: |
+          mkdir -p reports
+          lighthouse https://my-portfolio-5ec25.web.app/ --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=reports/mobile.json --quiet
+          lighthouse https://my-portfolio-5ec25.web.app/ --preset=desktop --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=reports/desktop.json --quiet
+          echo '| Device | Performance | Accessibility | Best practices | SEO |' >> "$GITHUB_STEP_SUMMARY"
+          echo '|---|---:|---:|---:|---:|' >> "$GITHUB_STEP_SUMMARY"
+          node -e 'const fs=require("fs");for(const d of ["mobile","desktop"]){const c=JSON.parse(fs.readFileSync("reports/"+d+".json")).categories;console.log("| "+d+" | "+["performance","accessibility","best-practices","seo"].map(k=>Math.round(c[k].score*100)).join(" | ")+" |")}' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-lighthouse-reports
+          path: reports/
+          retention-days: 14
