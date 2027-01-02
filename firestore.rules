@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function admin() { return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+  match /admins/{uid} {
+   allow get: if request.auth != null && request.auth.uid == uid;
+   allow list, create, update, delete: if false;
+  }
+  match /portfolio/public {
+   allow get: if true;
+   allow list, delete: if false;
+   allow create, update: if admin() && request.resource.data.keys().hasOnly(['content','updatedAt']) && request.resource.data.content is map && request.resource.data.content.name is string && request.resource.data.content.headline is string && request.resource.data.content.bio is string && request.resource.data.content.projects is list && request.resource.data.content.projects.size() <= 50 && request.resource.data.updatedAt == request.time;
+  }
+  match /{document=**} { allow read, write: if false; }
+ }
+}
