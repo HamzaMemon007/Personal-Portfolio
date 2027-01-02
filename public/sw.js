@@ -1,4 +1,4 @@
-const CACHE='hamza-public-v6-1',OFFLINE='/offline.html'
+const CACHE='hamza-public-v7-1',OFFLINE='/offline.html'
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll([OFFLINE,'/hm.svg','/brand.css','/icon-192.png'])).then(()=>self.skipWaiting())))
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('hamza-public-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
 self.addEventListener('fetch',event=>{const req=event.request,url=new URL(req.url);if(req.method!=='GET'||url.origin!==self.location.origin||url.pathname.startsWith('/admin')||url.pathname.startsWith('/__/'))return;if(req.mode==='navigate'){event.respondWith(fetch(req).catch(()=>caches.match(OFFLINE)));return}if(url.pathname.startsWith('/assets/')||url.pathname.startsWith('/art/')||url.pathname==='/hm.svg'){event.respondWith(caches.match(req).then(hit=>hit||fetch(req).then(res=>{if(res.ok&&res.type==='basic'){const copy=res.clone();caches.open(CACHE).then(c=>c.put(req,copy))}return res})))}})

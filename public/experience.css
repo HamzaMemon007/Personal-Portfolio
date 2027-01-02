@@ -1,0 +1,27 @@
+/* Lightweight shared entry and route presentation, independent of React. */
+.hm-experience{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 36%,#143344 0%,#0b1622 43%,#070c14 76%);color:#f2f8fc;font-family:Inter,system-ui,-apple-system,sans-serif;isolation:isolate;overflow:hidden;transition:opacity .28s ease,visibility .28s;direction:ltr}
+.hm-experience::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#6cd9f409 1px,transparent 1px),linear-gradient(90deg,#6cd9f409 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse,black,transparent 78%)}
+.hm-experience.hm-exit{opacity:0;visibility:hidden;pointer-events:none}
+.hm-experience-inner{display:grid;justify-items:center;text-align:center;gap:14px;width:min(440px,100%);position:relative}
+.hm-emblem{width:124px;height:124px;display:grid;place-items:center;position:relative;margin-bottom:14px}
+.hm-emblem::before,.hm-emblem::after{content:"";position:absolute;inset:0;border:1px solid #58e4fa38;border-radius:50%}
+.hm-emblem::after{inset:0;border:2px solid transparent;border-top-color:#65e7fb;border-right-color:#65e7fb;animation:hm-orbit 1.5s linear infinite;box-shadow:0 0 26px #55dfff15}
+.hm-emblem img{display:block;width:85px;height:85px;border:1px solid #5ddcf466;border-radius:19px;box-shadow:0 0 35px #55dfff1c}
+.hm-welcome{font:650 11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.22em;color:#8cdcf0}
+.hm-experience-title{font-size:clamp(36px,8vw,58px);font-weight:850;line-height:1;letter-spacing:-.065em;margin:0;color:#f2f8fc}
+.hm-experience-title span{color:#65e7fb}
+.hm-experience-desc{color:#b5c7d5;font-size:14px;margin:0}
+.hm-load-track{width:min(220px,75%);height:3px;background:#223846;border-radius:99px;overflow:hidden;margin-top:15px}
+.hm-load-track i{display:block;width:44%;height:100%;border-radius:99px;background:linear-gradient(90deg,transparent,#65e7fb);animation:hm-progress 1s ease-in-out infinite}
+.hm-load-label{font:500 11px ui-monospace,monospace;color:#a3b9ca}
+.hm-skip{border:1px solid #324859;border-radius:6px;color:#c8dce7;background:#0c1924;padding:8px 14px;font:600 12px system-ui,sans-serif;margin-top:6px;cursor:pointer}
+.hm-skip:hover,.hm-skip:focus-visible{border-color:#65e7fb;outline-offset:3px;outline-color:#65e7fb;color:#fff}
+.hm-route-progress{position:fixed;top:0;left:0;width:100%;height:3px;background:#55dfff22;z-index:10001;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .18s}
+.hm-route-progress.hm-active{opacity:1}
+.hm-route-progress i{display:block;height:100%;width:38%;background:linear-gradient(90deg,transparent,#65e7fb);animation:hm-progress .8s ease-in-out infinite;box-shadow:0 0 10px #55dfff}
+@keyframes hm-orbit{to{transform:rotate(360deg)}}
+@keyframes hm-progress{from{transform:translateX(-100%)}to{transform:translateX(330%)}}
+@media(prefers-reduced-motion:reduce){.hm-experience,.hm-route-progress{transition:none}.hm-emblem::after,.hm-load-track i,.hm-route-progress i{animation:none}.hm-experience{display:none}}
+
+.hm-experience.hm-light{background:radial-gradient(ellipse at 50% 36%,#d5f0f7,#edf4f8 55%,#e4ebf1);color:#112a3b}
+.hm-light .hm-experience-title{color:#122b3c}.hm-light .hm-experience-title span,.hm-light .hm-welcome{color:#08738e}.hm-light .hm-experience-desc,.hm-light .hm-load-label{color:#38576c}.hm-light .hm-load-track{background:#c5d9e3}.hm-light .hm-load-track i{background:linear-gradient(90deg,transparent,#087d9a)}.hm-light .hm-skip{background:#fff;color:#29475c;border-color:#b2cbd8}.hm-light .hm-skip:hover,.hm-light .hm-skip:focus-visible{color:#08738e;border-color:#08738e}

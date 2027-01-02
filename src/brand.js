@@ -4,6 +4,7 @@ export const projectRoutes={
 }
 export const projectPath=p=>projectRoutes[p.id]?'/projects/'+projectRoutes[p.id]+'/':''
 export const releases=[
+ {date:"2027-01-02",version:"V7",title:"Cinematic welcome & precise previews",body:"Branded entry screen, lightweight page transitions, uncropped project screenshots and full-size case-study previews."},
  {date:'2027-01-02',version:'V6',title:'Developer brand & discoverability',body:'Individual project case studies, searchable HTML pages, Urdu portfolio, keyboard navigation, and installable portfolio shell.'},
  {date:'2027-01-02',version:'V5',title:'Portfolio management',body:'Career timeline, CV, GitHub activity, private inquiry inbox, privacy-conscious visitor counts and developer terminal.'},
  {date:'2027-01-01',version:'V4',title:'Project showcase',body:'Cinematic developer identity, featured project carousel, category filters and live project demos.'}

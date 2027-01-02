@@ -22,3 +22,13 @@ const cfg=JSON.parse(fs.readFileSync('firebase.json','utf8'))
 assert.ok(cfg.hosting.rewrites.every(r=>r.source.startsWith('/admin')))
 assert.ok(cfg.hosting.headers.some(h=>h.source==='/admin'&&h.headers.some(x=>x.key==='X-Robots-Tag')))
 console.log('PASS: nine discoverable pages, unique canonical URLs, verification, hreflang, sitemap, 404/admin exclusion, PWA assets, game demo.')
+
+for(const route of ['/','/ur/','/journal/',...defaultContent.projects.map(projectPath)]){
+ const html=fs.readFileSync('dist'+route+'index.html','utf8')
+ assert.ok(html.includes('/experience.js')&&html.includes('/experience.css'),route+' shared entry and navigation assets')
+ if(route.startsWith('/projects/'))assert.match(html,/class="project-preview-link"/)
+}
+assert.match(fs.readFileSync('dist/projects/who-is-mafia/index.html','utf8'),/width="1440" height="655"/)
+assert.match(fs.readFileSync('dist/brand.css','utf8'),/\.hero img\{height:auto;aspect-ratio:auto\}/)
+assert.match(fs.readFileSync('dist/experience.js','utf8'),/setTimeout\(clearWelcome,2800\)/)
+console.log('PASS: shared entry experience, full-size preview links, intrinsic screenshot dimensions, bounded splash.')
